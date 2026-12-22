@@ -90,6 +90,41 @@ table.kosten small{color:var(--muted)}
 .more p{margin:0 0 8px;font-size:.92rem}
 .more .lbl{color:var(--muted)}
 .links a{display:inline-block;margin-right:14px}
+.card{scroll-margin-top:72px}
+.card.fav{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.card.fav.ok{border-left-color:var(--ok)}
+.badge.fav{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.badge.fav{color:#06202e}}
+
+.auswahl .intro{margin:0 0 12px;color:var(--muted);font-size:.95rem;max-width:52rem}
+.pickgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:start}
+.pick.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#0a6496;color:#fff;font:700 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45);text-decoration:none}
+.pick h3{margin:3px 0 0;font-size:1.05rem;line-height:1.3}
+.pick .meta{margin:1px 0 6px}
+.pick .pr{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted);line-height:1.45;padding-top:2px}
+.pick .pr b{font-size:1.15rem;color:var(--ink);letter-spacing:-.01em}
+.pick .body{grid-column:2/-1}
+.pick .f{margin:2px 0;font-size:.9rem}
+.pick .f span{color:var(--muted)}
+.pick .acts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 0;font-size:.9rem;font-weight:600}
+.mapbox{display:flex;flex-direction:column;min-width:0}
+#map{height:min(70vh,540px);min-height:380px;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);background:var(--soft);isolation:isolate;z-index:0;font-family:inherit}
+#map.leer{display:grid;place-items:center;padding:16px;text-align:center;color:var(--muted);font-size:.9rem}
+.mapnote{margin:8px 0 0;color:var(--muted);font-size:.85rem}
+.mapnote button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.touch-only{display:none}
+@media (pointer:coarse){.touch-only{display:inline}}
+@media (min-width:900px){.pickgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.mapbox{position:sticky;top:12px}#map{height:min(calc(100vh - 70px),760px)}}
+.vgl{margin:12px 0 0}
+.pinicon{background:none;border:0}
+#map .leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45;color:#17212b}
+#map .leaflet-popup-content a{color:#0a6496;font-weight:600}
+#map .liftlbl{background:rgba(255,255,255,.92);border:0;border-radius:4px;box-shadow:none;padding:1px 5px;font-size:11px;font-weight:600;color:#333}
+#map .liftlbl::before{display:none}
+#map.lowzoom .liftlbl{display:none}
 
 .annahmen .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px}
 .annahmen label{display:grid;gap:3px;font-size:.88rem;color:var(--muted)}
@@ -106,12 +141,25 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:.85rem}
   <div class="wrap">
     <p class="eyebrow">Skiurlaub · 6–7 Erwachsene · Küche · 2 Bäder</p>
     <h1>Zillertal 20.–27.03.2027</h1>
-    <p class="lead">Unterkünfte im Vergleich. Jeder Preis pro Person enthält Unterkunft, Kurtaxe, Zillertaler Superskipass (6 Tage) und Anreise.</p>
+    <p class="lead">Fünf Unterkünfte zur Auswahl mit Lagekarte, darunter der ganze Vergleich. Jeder Preis pro Person enthält Unterkunft, Kurtaxe, Zillertaler Superskipass (6 Tage) und Anreise.</p>
     <span class="stand">Stand: 19.12.2026 · günstigste Angebote nachgeprüft am 22.12.</span>
   </div>
   <svg viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path id="ridge" d="M0 70 L0 46 L90 30 L160 44 L250 14 L330 40 L420 22 L500 48 L600 8 L690 38 L770 24 L860 46 L960 16 L1050 40 L1130 28 L1200 44 L1200 70 Z"/></svg>
 </header>
 <main class="wrap">
+
+<section class="auswahl" id="auswahl">
+  <h2>Zur Auswahl: 5 Unterkünfte mit 2 Bädern</h2>
+  <p class="intro">Alle fünf sind für 7 Personen frei (geprüft am 22.12.) und haben Küche und mindestens 2 Bäder. Die Preise gelten pro Person und enthalten Unterkunft, Kurtaxe, Skipass und Anreise.</p>
+  <div class="pickgrid">
+    <ol class="picks" id="picks"></ol>
+    <div class="mapbox">
+      <div id="map" class="leer" aria-label="Karte mit der Lage der fünf Unterkünfte">Karte wird geladen …</div>
+      <p class="mapnote">Nummern = Unterkünfte, gestrichelt = Gondelbahnen ab Talstation. <span class="touch-only">Mit zwei Fingern verschieben und zoomen. </span><button type="button" id="alle">Alle zeigen</button></p>
+    </div>
+  </div>
+  <p class="klein vgl">Zum Vergleich: Die bisherige Variante Sonnenapartment Stumm lag bei <span class="num" data-bench></span> pro Person (6 Personen, 1 Bad, nicht mehr buchbar). Das Snowtrex-Paket Appartements Andrea Hauser in Zell kostet <span class="num" data-pp="andreahauser,7"></span> bei 7 Personen und hat nur 1 Bad.</p>
+</section>
 
 <section class="fazit">
   <h2>Kurzfazit</h2>
@@ -119,7 +167,7 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:.85rem}
     <ul>
       <li><b>Bisherige Variante weg:</b> Das Sonnenapartment Stumm ist bei Snowtrex für den 20.03. nicht mehr buchbar (falls ihr es nicht selbst schon reserviert habt). Sein Preis bleibt der Vergleichswert: <span class="num" data-bench></span> pro Person.</li>
       <li><b>Auch ausgebucht:</b> Bauernhaus Egger (bisher das beste Angebot), Country House Fügen, Schusterhäusl und Ferienwohnung Michaela. Seit dem 22.12. werden auch Braunhof und cozy ALP nicht mehr angeboten.</li>
-      <li><b>2 Bäder zum Vergleichspreis:</b> für 7 Personen Haus Alpenland in Ramsau (<span class="num" data-pp="alpenland,7"></span>, zwei Wohnungen) und knapp darüber das Ferienhaus in Strass (<span class="num" data-pp="strass,7"></span>, ein ganzes Haus). Für 6 Personen Hauser's Ferienhof in Hart (<span class="num" data-pp="hauser,6"></span>).</li>
+      <li><b>2 Bäder zum Vergleichspreis:</b> für 7 Personen Haus Alpenland bei Ramsau (<span class="num" data-pp="alpenland,7"></span>, zwei Wohnungen) und knapp darüber das Ferienhaus in Strass (<span class="num" data-pp="strass,7"></span>, ein ganzes Haus). Für 6 Personen Hauser's Ferienhof in Hart (<span class="num" data-pp="hauser,6"></span>).</li>
       <li><b>Snowtrex:</b> Kein Paket kommt mehr an den alten Preis heran. Am günstigsten mit 2 Bädern ist TheView in Fügen (<span class="num" data-pp="theview,6"></span> bei 6 Personen).</li>
       <li><b>Storno beachten:</b> Bei Haus Alpenland, Haus Burbach und Hottererhof ist die kostenlose Stornierung abgelaufen; Absagen kostet dort jetzt 40 %. Kostenlos stornierbar bleiben das Ferienhaus in Strass (flexibler Tarif, vor dem 06.03.) und Haus Vogalnest (flexibler Tarif, bis 06.03.).</li>
     </ul>
@@ -160,6 +208,7 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:.85rem}
       <li>Booking, Holidu und Airbnb: jeweils mit Filter „mindestens 2 Bäder“, nach Preis, für 6 und 7 Erwachsene. Bei Booking wurden die 20 günstigsten Treffer je Suche gelesen. Viele günstige Treffer liegen außerhalb des Tals (Wildschönau, Inntal, Pinzgau) und fehlen hier deshalb.</li>
       <li>Skipass: <a href="https://www.zillertal.at/dein-winter/ab-auf-die-piste/zillertaler-superskipass" target="_blank" rel="noopener">Zillertaler Superskipass</a> Winter 2026/27, 6 Tage Erwachsene 399 €.</li>
       <li>Anreise: <a href="https://www.teilauto.net/preislisten" target="_blank" rel="noopener">teilAuto-Preisliste</a> (Rahmentarif ab 01/2027, Klasse Busse), Vignette 10 Tage 13 €, Entfernungen über OpenStreetMap-Routing.</li>
+      <li>Lage der fünf Unterkünfte zur Auswahl (22.12.): Koordinaten von den Anbieterseiten, Gondelbahnen und Fahrstrecken zur Talstation aus OpenStreetMap, Höhenlage aus einem Geländemodell. Fahrzeiten sind Richtwerte ohne Verkehr und Schnee.</li>
     </ul>
     <p class="klein">Am 22.12. nachgeprüft: Haus Alpenland, Ferienhaus in Strass, Haus Burbach, Hottererhof, Haus Vogalnest und Oberblaikenhof (alle frei, Preise unverändert) sowie Braunhof und cozy ALP (nicht mehr angeboten). Alle anderen Einträge haben den Stand vom 19.12.; das Prüfdatum steht bei jeder Unterkunft.</p>
     <p class="klein">Nicht erneut geprüft: Fewo-direkt (zuletzt am 17.12.) und Aufteilungen 5 + 2. Preise und Verfügbarkeit ändern sich täglich; Booking-Preise enthalten teils einen Genius-Rabatt. Gebucht oder angefragt wurde nichts.</p>
@@ -186,17 +235,21 @@ const ROWS = [
   weg:"für den 20.03. nicht mehr buchbar", st:{6:592}, kt:2.6},
 
  {id:"alpenland", name:"Haus Alpenland (2 Wohnungen)", url:PORTAL+"c5af7c9a-765d-45b8-9a02-f4ad2f531642/haus-alpenland", via:V_PORTAL,
-  ort:"Ramsau im Zillertal", km:554, lift:"Skibus-Haltestelle in der Nähe, 10 Gehminuten nach Hippach", sz:"2 Wohnungen, je 1 Doppelzimmer + Schlafcouch im Wohnraum", bad:"2 (je Wohnung Dusche/WC)", zwei:true, m2:105, max:7,
+  ort:"Hainzenberg, Ortsteil Penzing (bei Ramsau)", km:554, lift:"im Tal, 3,4 km zur Horbergbahn (Penken); Skibus-Haltestelle in der Nähe, 10 Gehminuten nach Hippach", sz:"2 Wohnungen, je 1 Doppelzimmer + Schlafcouch im Wohnraum", bad:"2 (je Wohnung Dusche/WC)", zwei:true, m2:105, max:7,
   bew:"–", storno:"kostenlose Frist abgelaufen: Storno kostet 40 %, ab 18.02. 70 %, ab 13.03. 90 %",
   note:"Bei 7: Apartment 3 (55 m², 4 Personen) und Apartment 2 (50 m², 3 Personen); 3 Personen schlafen auf Schlafcouches. Mit Apartment 1 (70 m², 2 Schlafzimmer) statt Apartment 3 kostet es 1.621,80 €, rund 7 € mehr pro Person. Anzahlung 40 %. Preis inkl. Kurtaxe und Endreinigung.",
-  p:{7:{u:1572.80,kt:156.80},6:{u:1480.40,kt:134.40}}, kt:3.2, chk:"22.12."},
+  p:{7:{u:1572.80,kt:156.80},6:{u:1480.40,kt:134.40}}, kt:3.2, chk:"22.12.",
+  pos:[47.20929,11.87712], kurz:"2 Wohnungen im selben Haus, je 1 Doppelzimmer + Schlafcouch · 2 Bäder",
+  zl:[["Horbergbahn","Penken",3.4,6],["Karspitzbahn","Zillertal Arena",6.3,9]], bus:"Skibus-Haltestelle in der Nähe", sk:"kostet jetzt 40 %"},
 
  {id:"strass", name:"Ferienhaus in Strass mit Bergblick", url:"https://www.booking.com/hotel/at/holiday-home-strass-im-zillertal-otr051055-f.de.html", via:"Booking (Belvilla)",
   links:[{t:"Airbnb", u:"https://www.airbnb.de/rooms/1218967690043725906"}],
-  ort:"Strass im Zillertal", km:533, lift:"ca. 7 km zur Spieljochbahn Fügen, Bahnhof Strass 200 m", sz:"3 Schlafzimmer (2 × Doppelbett, 1 × Doppelbett + 2 Einzelbetten)", bad:"2 (EG: Dusche/WC; OG: Wanne, Dusche, WC)", zwei:true, m2:140, max:7,
+  ort:"Strass im Zillertal", km:533, lift:"im Tal, 8,6 km zur Spieljochbahn Fügen; Bahnhof Strass 200 m", sz:"3 Schlafzimmer (2 × Doppelbett, 1 × Doppelbett + 2 Einzelbetten)", bad:"2 (EG: Dusche/WC; OG: Wanne, Dusche, WC)", zwei:true, m2:140, max:7,
   bew:"8,6/10 Booking (7), 4,56/5 Airbnb (9)", storno:"günstigster Tarif ohne Storno; flexibler Tarif kostenlos stornierbar vor dem 06.03.2027",
   note:"Ganzes Haus mit Kachelofen, Garten und Terrasse. Preis inkl. Kurtaxe und Endreinigung, bei Booking mit Genius- und Aktionsrabatt. Über Airbnb 1.429 € plus rund 211 € vor Ort (Kurtaxe, Endreinigung 12 € p. P.), also praktisch gleich.",
-  p:{7:{u:1639,kt:127.40},6:{u:1609,kt:109.20}}, flex:{7:1657,6:1627}, kt:2.6, chk:"22.12."},
+  p:{7:{u:1639,kt:127.40},6:{u:1609,kt:109.20}}, flex:{7:1657,6:1627}, kt:2.6, chk:"22.12.",
+  pos:[47.3955,11.81559], kurz:"Ganzes Haus mit 3 Schlafzimmern · 2 Bäder · 140 m²",
+  zl:[["Spieljochbahn","Spieljoch",8.6,11],["Hochzillertalbahn","Hochzillertal",13.8,17]], bus:"Bahnhof 200 m", sk:"mit flexiblem Tarif (18 € mehr für alle) kostenlos vor dem 06.03."},
 
  {id:"hauser", name:"Hauser's Ferienhof", url:"https://www.booking.com/hotel/at/hauser-s-ferienhof.de.html", via:"Booking",
   ort:"Hart im Zillertal", km:532, lift:"gegenüber von Fügen; Weg zum Lift nicht geprüft", sz:"2 Schlafzimmer (je Doppelbett) + Schlafsofa im Wohnzimmer", bad:"2 Bäder (laut Booking)", zwei:true, m2:85, max:6,
@@ -211,16 +264,20 @@ const ROWS = [
   p:{7:{u:1373.40,kt:127.40},6:{u:1187.20,kt:109.20}}, kt:2.6, chk:"22.12."},
 
  {id:"burbach", name:"Haus Burbach, Wohnung Ahornblick", url:PORTAL+"372642ef-63a7-4e82-aff1-164503bb4b89/haus-burbach", via:V_PORTAL,
-  ort:"Zellberg", km:548, lift:"Skibus am Haus, 15 Min. zur Talstation", sz:"3 Schlafzimmer (Doppel-, Dreibett-, Stockbettzimmer)", bad:"2 Bäder, 2 WC", zwei:true, m2:80, max:9,
+  ort:"Zellberg", km:548, lift:"am Hang auf ca. 1.050 m, 6,8 km Straße zur Rosenalmbahn; Skibus am Haus, 15 Min. zur Talstation", sz:"3 Schlafzimmer (Doppel-, Dreibett-, Stockbettzimmer)", bad:"2 Bäder, 2 WC", zwei:true, m2:80, max:9,
   bew:"4,8/5 (11)", storno:"kostenlose Frist abgelaufen: Storno kostet 40 %",
   note:"Keine Anzahlung, Zahlung vor Ort. Preis inkl. Kurtaxe und Endreinigung 120 €.",
-  p:{7:{u:1724.40,kt:127.40},6:{u:1531.20,kt:109.20}}, kt:2.6, chk:"22.12."},
+  p:{7:{u:1724.40,kt:127.40},6:{u:1531.20,kt:109.20}}, kt:2.6, chk:"22.12.",
+  pos:[47.23659,11.86649], hang:1050, kurz:"Wohnung mit 3 Schlafzimmern · 2 Bäder · 80 m²",
+  zl:[["Rosenalmbahn","Zillertal Arena",6.8,12],["Horbergbahn","Penken",9.7,16]], bus:"Skibus am Haus", sk:"kostet jetzt 40 %; keine Anzahlung"},
 
  {id:"hotterer", name:"Hottererhof", url:PORTAL+"c4a45102-7f85-499c-aff5-c25eb815aa81/hottererhof", via:V_PORTAL,
-  ort:"Haslach (zwischen Aschau und Zell)", km:548, lift:"Zillertal Arena in der Nähe", sz:"3 Schlafzimmer (1 Doppel-, 2 Dreibettzimmer)", bad:"3 Bäder", zwei:true, m2:102, max:8,
+  ort:"Haslach (zwischen Aschau und Zell)", km:548, lift:"im Tal, 1,4 km zur Karspitzbahn (Zillertal Arena)", sz:"3 Schlafzimmer (1 Doppel-, 2 Dreibettzimmer)", bad:"3 Bäder", zwei:true, m2:102, max:8,
   bew:"5,0/5 (15)", storno:"kostenlose Frist abgelaufen: Storno kostet 40 %",
   note:"Anzahlung 20 %. Preis inkl. Kurtaxe und Endreinigung 100 €.",
-  p:{7:{u:1844.40,kt:127.40},6:{u:1595.20,kt:109.20}}, kt:2.6, chk:"22.12."},
+  p:{7:{u:1844.40,kt:127.40},6:{u:1595.20,kt:109.20}}, kt:2.6, chk:"22.12.",
+  pos:[47.25173,11.90342], kurz:"Wohnung mit 3 Schlafzimmern · 3 Bäder · 102 m²",
+  zl:[["Karspitzbahn","Zillertal Arena",1.4,4],["Hochzillertalbahn","Hochzillertal",6.0,8]], sk:"kostet jetzt 40 %"},
 
  {id:"braunhof", name:"Braunhof", url:PORTAL+"e2a63b7a-5a5c-4e23-889a-af4a4cf781c1/braunhof", via:V_PORTAL,
   ort:"Hainzenberg", km:547, lift:"nahe Abzweigung Gerlos/Mayrhofen", sz:"3 Schlafzimmer (Doppel-, Familien-, Zweibettzimmer)", bad:"1 Bad + separates WC", zwei:false, m2:85, max:8,
@@ -237,10 +294,12 @@ const ROWS = [
   p:{all:{u:2047.40,kt:127.40}}, kt:2.6, chk:"22.12."},
 
  {id:"vogalnest", name:"Haus Vogalnest", url:"https://www.holidu.de/d/14743356", via:"Holidu",
-  ort:"Rohrberg bei Zell am Ziller", km:548, lift:"950 m zum Lift (Zillertal Arena)", sz:"5 Schlafzimmer", bad:"3 Bäder", zwei:true, m2:140, max:10,
+  ort:"Rohrberg bei Zell am Ziller", km:548, lift:"am Hang auf ca. 1.120 m; laut Vermieter ca. 4 km zur Mittelstation der Zillertal Arena, 7,9 km Straße zur Talstation Karspitzbahn; Skibus-Haltestelle am Haus", sz:"5 Schlafzimmer", bad:"3 Bäder", zwei:true, m2:140, max:10,
   bew:"9,2/10 (36)", storno:"Bestpreis ohne Storno; flexibler Tarif kostenlos bis 06.03.2027",
-  note:"Meiste Privatsphäre: jedes Paar hat ein eigenes Zimmer. Seit 17.12. günstiger geworden. Kurtaxe kommt vor Ort dazu und ist eingerechnet.",
-  p:{all:{u:1863,kt:0}}, flex:{all:2056}, kt:2.6, chk:"22.12."},
+  note:"Meiste Privatsphäre: jedes Paar hat ein eigenes Zimmer. Seit 17.12. günstiger geworden. Holidu nennt 950 m zum Lift; der Vermieter nennt rund 4 km bis zur Mittelstation, bis zur Talstation sind es 7,9 km. Kurtaxe kommt vor Ort dazu und ist eingerechnet.",
+  p:{all:{u:1863,kt:0}}, flex:{all:2056}, kt:2.6, chk:"22.12.",
+  pos:[47.25403,11.92232], hang:1120, kurz:"Haus mit 5 Schlafzimmern · 3 Bäder · 140 m²",
+  zl:[["Karspitzbahn","Zillertal Arena",7.9,18],["Horbergbahn","Penken",10.6,23]], bus:"laut Vermieter ca. 4 km zur Mittelstation, Skibus-Haltestelle am Haus", sk:"mit flexiblem Tarif (193 € mehr für alle) kostenlos bis 06.03."},
 
  {id:"oberkofl", name:"Oberkofl", url:"https://www.holidu.de/d/20112468", via:"Holidu (Interhome)",
   links:[{t:"Airbnb", u:"https://www.airbnb.de/rooms/20925994"}],
@@ -372,6 +431,22 @@ const eur2 = v => v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFract
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const byId = id => ROWS.find(r => r.id === id);
 
+// Die fünf Unterkünfte zur Auswahl; die Reihenfolge legt die Nummer fest.
+const FAV = ["alpenland","strass","burbach","hotterer","vogalnest"];
+// Gondelbahnen aus dem Tal (OpenStreetMap): n = Name, g = Skigebiet, p = Verlauf ab Talstation.
+const LIFTS = [
+ {n:"Spieljochbahn", g:"Spieljoch, Fügen", p:[[47.33894,11.84311],[47.3342,11.81596],[47.332,11.7952]]},
+ {n:"Hochzillertalbahn", g:"Hochzillertal, Kaltenbach", p:[[47.28923,11.87286],[47.28142,11.86268],[47.26998,11.84691]]},
+ {n:"Karspitzbahn", g:"Zillertal Arena, Zell am Ziller", p:[[47.24048,11.90031],[47.23966,11.92272],[47.2386,11.95317]]},
+ {n:"Rosenalmbahn", g:"Zillertal Arena, Zell am Ziller", p:[[47.23719,11.89944],[47.23886,11.92286],[47.24765,11.94144]]},
+ {n:"Gerlossteinbahn", g:"Gerlosstein, Hainzenberg", p:[[47.21767,11.90011],[47.20152,11.91514]]},
+ {n:"Horbergbahn", g:"Penken, Schwendau", p:[[47.19056,11.85778],[47.18263,11.81048]]},
+ {n:"Penkenbahn", g:"Penken, Mayrhofen", p:[[47.16342,11.86064],[47.17545,11.82934]]},
+ {n:"Ahornbahn", g:"Ahorn, Mayrhofen", p:[[47.16035,11.85973],[47.13656,11.8705]]}
+];
+const km1 = v => v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
+const osmUrl = p => `https://www.openstreetmap.org/?mlat=${p[0]}&mlon=${p[1]}#map=15/${p[0]}/${p[1]}`;
+
 function anreise(km){
   const pkw = (2*km + A.kmVorOrt) * A.verbrauch/100 * A.benzin;
   const bk = 2*km;
@@ -419,9 +494,11 @@ function card(r, k, rank, B, lo, hi){
   const pos = v => Math.max(0, Math.min(100, (v-lo)/(hi-lo)*100)).toFixed(1);
   const fx = kosten(r, N, true);
   const nn = Math.min(N, r.max);
+  const fi = FAV.indexOf(r.id);
   const links = [{t:r.via.replace(/ \(.*/,""), u:r.url}].concat(r.links || [])
     .map(l => `<a href="${esc(datedUrl(l.u, nn))}" target="_blank" rel="noopener">${esc(l.t)} öffnen</a>`).join("");
   const badges = [
+    fi >= 0 ? `<span class="badge fav">Auswahl ${fi+1}</span>` : "",
     r.weg ? `<span class="badge bad">${esc(r.weg)}</span>` : "",
     r.zwei ? `<span class="badge ok">2 Bäder</span>` : `<span class="badge warn">nur 1 Bad</span>`,
     good ? `<span class="badge ok">höchstens Vergleichspreis</span>` : "",
@@ -435,7 +512,7 @@ function card(r, k, rank, B, lo, hi){
     [r.st ? "Skipass" : `Skipass <small>(${N} × ${eur2(A.skipass)})</small>`, r.st ? "im Paket" : eur2(k.ski)],
     [`Anreise <small>(${r.km} km einfach)</small>`, eur2(k.an)]
   ].filter(Boolean).map(([a,b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("");
-  return `<li class="card${good ? " ok" : ""}${r.weg ? " gone" : ""}">
+  return `<li class="card${good ? " ok" : ""}${r.weg ? " gone" : ""}${fi >= 0 ? " fav" : ""}" id="u-${r.id}">
   <div>
     <h3><span class="rank">${rank}.</span> <a href="${esc(datedUrl(r.url, nn))}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
     <p class="meta">${esc(r.ort)} · ${esc(r.via)} · geprüft ${r.chk || "19.12."}</p>
@@ -474,8 +551,31 @@ function card(r, k, rank, B, lo, hi){
 </li>`;
 }
 
+// Eintrag in der Auswahl: Preise für 7 und 6 Personen nebeneinander.
+function pick(r, i){
+  const pr = [7,6].map(n => { const k = kosten(r, n); return k ? `<b>${eur(k.pp)}</b> bei ${n}` : ""; }).filter(Boolean).join("<br>");
+  const z = r.zl[0];
+  const lage = (r.hang ? `am Hang auf ca. ${r.hang.toLocaleString("de-DE")} m` : "im Tal") +
+    ` · ${km1(z[2])} km zur ${z[0]} (${z[1]}), ca. ${z[3]} Min. mit dem Auto` + (r.bus ? ` · ${r.bus}` : "");
+  return `<li class="pick${SEL === r.id ? " on" : ""}" id="p-${r.id}">
+  <a class="pin" href="${osmUrl(r.pos)}" target="_blank" rel="noopener" data-go="${r.id}" aria-label="${esc(r.name)} auf der Karte zeigen">${i+1}</a>
+  <div>
+    <h3><a href="${esc(datedUrl(r.url, 7))}" target="_blank" rel="noopener">${esc(r.name)}</a></h3>
+    <p class="meta">${esc(r.ort)} · ${esc(r.via.replace(/ \(.*/,""))}</p>
+  </div>
+  <div class="pr">${pr}</div>
+  <div class="body">
+    <p class="f">${esc(r.kurz)}</p>
+    <p class="f"><span>Lage:</span> ${esc(lage)}</p>
+    <p class="f"><span>Storno:</span> ${esc(r.sk)}</p>
+    <p class="acts"><a href="${osmUrl(r.pos)}" target="_blank" rel="noopener" data-go="${r.id}">Auf der Karte</a><a href="#u-${r.id}" data-det="${r.id}">Kosten und Details</a></p>
+  </div>
+</li>`;
+}
+
 function render(){
   const B = bench();
+  document.getElementById("picks").innerHTML = FAV.map((id,i) => pick(byId(id), i)).join("");
   const only2 = document.getElementById("f2").checked;
   const showGone = document.getElementById("fweg").checked;
   const all = ROWS.map(r => ({r, k: kosten(r, N)}));
@@ -511,7 +611,87 @@ document.getElementById("reset").addEventListener("click", () => { A = {...DEF};
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { N = +b.dataset.n; history.replaceState(null, "", "#" + N); render(); }));
 ["f2","fweg"].forEach(id => document.getElementById(id).addEventListener("change", render));
 if (location.hash === "#6") N = 6;
+
+// ---------- Karte (Leaflet + OpenStreetMap) ----------
+let MAP = null, SEL = null;
+const MARK = {};
+function waehle(id){
+  SEL = id;
+  document.querySelectorAll(".pick").forEach(e => e.classList.toggle("on", e.id === "p-" + id));
+}
+function popup(r, i){
+  const pp = [7,6].map(n => { const k = kosten(r, n); return k ? `${eur(k.pp)} bei ${n}` : ""; }).filter(Boolean).join(" · ");
+  const lifte = r.zl.map(z => `${esc(z[0])} ${km1(z[2])} km`).join(", ");
+  return `<b>${i+1} · ${esc(r.name)}</b><br>${pp} (pro Person)<br>Zum Lift: ${lifte}<br>` +
+    `<a href="${esc(datedUrl(r.url, 7))}" target="_blank" rel="noopener">Angebot öffnen</a> · <a href="${osmUrl(r.pos)}" target="_blank" rel="noopener">größere Karte</a>`;
+}
+// Zeigt eine Unterkunft auf der Karte; false, wenn die Karte nicht geladen ist.
+function zeige(id){
+  if (!MAP || !MARK[id]) return false;
+  const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const el = document.getElementById("map"), box = el.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > innerHeight) el.scrollIntoView({behavior: ruhig ? "auto" : "smooth", block:"center"});
+  MAP.setView(MARK[id].getLatLng(), 14, {animate:false});
+  MARK[id].openPopup();
+  return true;
+}
+function initMap(){
+  const el = document.getElementById("map");
+  el.textContent = ""; el.classList.remove("leer");
+  const touch = matchMedia("(pointer:coarse)").matches;
+  const map = L.map(el, {scrollWheelZoom:false, dragging:!touch});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende'}).addTo(map);
+  LIFTS.forEach(l => {
+    L.polyline(l.p, {color:"#3b4652", weight:2.5, dashArray:"6 6", opacity:.85, interactive:false}).addTo(map);
+    L.circleMarker(l.p[0], {radius:5.5, color:"#fff", weight:2, fillColor:"#3b4652", fillOpacity:1})
+      .bindTooltip(l.n, {permanent:true, direction:"right", offset:[7,0], className:"liftlbl"})
+      .bindPopup(`<b>${esc(l.n)}</b><br>Talstation · ${esc(l.g)}`).addTo(map);
+  });
+  FAV.forEach((id,i) => {
+    const r = byId(id);
+    const icon = L.divIcon({className:"pinicon", html:`<span class="pin">${i+1}</span>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+    const m = L.marker(r.pos, {icon, title:r.name, alt:`${i+1}: ${r.name}`, riseOnHover:true, zIndexOffset:1000 - i}).bindPopup(() => popup(r, i), {maxWidth:250}).addTo(map);
+    m.on("popupopen", () => waehle(id));
+    m.on("popupclose", () => { if (SEL === id) waehle(null); });
+    MARK[id] = m;
+  });
+  // Ausschnitt: alle fünf Unterkünfte samt ihrer nächsten Talstation.
+  const rahmen = FAV.flatMap(id => { const r = byId(id), l = LIFTS.find(x => x.n === r.zl[0][0]); return l ? [r.pos, l.p[0]] : [r.pos]; });
+  const alle = () => map.fitBounds(L.latLngBounds(rahmen), {padding:[26,26]});
+  const lbl = () => el.classList.toggle("lowzoom", map.getZoom() < 13);
+  alle(); lbl();
+  map.on("zoomend", lbl);
+  map.on("click", () => map.scrollWheelZoom.enable());
+  el.addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
+  document.getElementById("alle").addEventListener("click", () => { map.closePopup(); alle(); });
+  if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe(el);
+  MAP = map;
+}
+function ladeKarte(){
+  const el = document.getElementById("map");
+  const fehler = () => { el.classList.add("leer"); el.textContent = "Die Karte konnte nicht geladen werden. „Auf der Karte“ öffnet die Lage in OpenStreetMap."; };
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = "";
+  const js = document.createElement("script");
+  js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = "";
+  js.onload = () => { try { initMap(); } catch (e) { fehler(); } };
+  js.onerror = fehler;
+  css.onload = () => document.head.appendChild(js);
+  css.onerror = fehler;
+  document.head.insertBefore(css, document.head.querySelector("style"));
+}
+document.getElementById("picks").addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (go && zeige(go.dataset.go)) e.preventDefault();
+  const det = e.target.closest("[data-det]");
+  if (det){ const d = document.querySelector("#u-" + det.dataset.det + " details"); if (d) d.open = true; }
+});
+
 buildInputs(); render();
+ladeKarte();
 </script>
 </body>
 </html>
